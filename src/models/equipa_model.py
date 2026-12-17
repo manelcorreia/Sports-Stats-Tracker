@@ -1,6 +1,6 @@
 from typing import TYPE_CHECKING
 
-from sqlalchemy import Computed, ForeignKey
+from sqlalchemy import Computed, ForeignKey, String
 from sqlalchemy.orm import mapped_column, Mapped, relationship
 
 from src.models.base import Base
@@ -14,7 +14,7 @@ class EquipaModel(Base):
     __tablename__ = 'equipas'
 
     id: Mapped[int] = mapped_column(primary_key=True)
-    nome: Mapped[str] = mapped_column(unique=True)
+    nome: Mapped[str] = mapped_column(String(120), unique=True)
     vitorias: Mapped[int] = mapped_column(default=0)
     empates: Mapped[int] = mapped_column(default=0)
     derrotas: Mapped[int] = mapped_column(default=0)

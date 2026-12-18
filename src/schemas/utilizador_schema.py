@@ -1,4 +1,5 @@
 import string
+from typing import Literal
 
 from pydantic import BaseModel, EmailStr, Field, field_validator, ConfigDict
 
@@ -53,6 +54,9 @@ class UtilizadorUpdate(BaseModel):
             raise ValueError('Password tem de ter pelo menos 1 caracter especiais')
 
         return valor
+
+class UtilizadorComCargo(BaseModel):
+    cargo: Literal["responsavel_equipa, admin, user"]
 
 class UtilizadorResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)

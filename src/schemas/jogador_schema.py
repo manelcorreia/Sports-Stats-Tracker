@@ -15,7 +15,7 @@ class JogadorSchema(BaseModel):
         return valor
 
 class JogadorCampoCreate(JogadorSchema):
-    posicao: str = "jogador_campo"
+    pass
 
 class JogadorCampoUpdate(JogadorSchema):
     nome: str | None = Field(default=None, min_length=3, max_length=120)
@@ -57,7 +57,7 @@ class JogadorCampoResponse(JogadorSchema):
     faltas: int
 
 class GuardaRedesCreate(JogadorCampoCreate):
-    posicao: str = "guarda_redes"
+    pass
 
 class GuardaRedesUpdate(JogadorSchema):
     nome: str | None = Field(default=None, min_length=3, max_length=120)

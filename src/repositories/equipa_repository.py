@@ -8,7 +8,7 @@ class EquipaRepository:
     def __init__(self, session: Session):
         self.session = session
 
-    def nova_equipa(self, nome: str, campeonato_id: str) -> EquipaModel:
+    def nova_equipa(self, nome: str, campeonato_id: int) -> EquipaModel:
         equipa = EquipaModel(nome=nome, campeonato_id=campeonato_id)
         self.session.add(equipa)
         return equipa

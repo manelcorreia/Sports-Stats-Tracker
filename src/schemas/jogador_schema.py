@@ -6,8 +6,8 @@ from pydantic import BaseModel, Field, ConfigDict, field_validator
 class JogadorSchema(BaseModel):
     nome: str = Field(min_length=3, max_length=120)
     numero: int = Field(gt=0, le=99)
-    posicao: Literal["guarda_redes, jogador_campo"]
-    equipa_id: int = Field(gt=0)
+    posicao: Literal["guarda_redes", "jogador_campo"]
+    equipa_id: int = Field(ge=0)
 
     @field_validator('nome')
     @classmethod
@@ -22,17 +22,17 @@ class JogadorCreate(JogadorSchema):
 class JogadorCampoUpdate(JogadorSchema):
     nome: str | None = Field(default=None, min_length=3, max_length=120)
     numero: int | None = Field(default=None, gt=0, le=99)
-    equipa_id: int | None = Field(default=None, gt=0)
-    azuis: int | None = Field(default=None, gt=0)
-    amarelos: int | None = Field(default=None, gt=0)
-    cinco_inicial: int | None = Field(default=None, gt=0)
-    minutos: int | None = Field(default=None, gt=0)
-    golos: int | None = Field(default=None, gt=0)
-    assistencias: int | None = Field(default=None, gt=0)
-    recuperacoes_bola: int | None = Field(default=None, gt=0)
-    perdas_bola: int | None = Field(default=None, gt=0)
-    plus_minus: int | None = Field(default=None, gt=0)
-    faltas: int | None = Field(default=None, gt=0)
+    equipa_id: int | None = Field(default=None, ge=0)
+    azuis: int | None = Field(default=None, ge=0)
+    amarelos: int | None = Field(default=None, ge=0)
+    cinco_inicial: int | None = Field(default=None, ge=0)
+    minutos: int | None = Field(default=None, ge=0)
+    golos: int | None = Field(default=None, ge=0)
+    assistencias: int | None = Field(default=None, ge=0)
+    recuperacoes_bola: int | None = Field(default=None, ge=0)
+    perdas_bola: int | None = Field(default=None, ge=0)
+    plus_minus: int | None = Field(default=None, ge=0)
+    faltas: int | None = Field(default=None, ge=0)
 
     @field_validator('nome')
     @classmethod
@@ -61,15 +61,15 @@ class JogadorCampoResponse(JogadorSchema):
 class GuardaRedesUpdate(JogadorSchema):
     nome: str | None = Field(default=None, min_length=3, max_length=120)
     numero: int | None = Field(default=None, gt=0, le=99)
-    equipa_id: int | None = Field(default=None, gt=0)
-    azuis: int | None = Field(default=None, gt=0)
-    amarelos: int | None = Field(default=None, gt=0)
-    cinco_inicial: int | None = Field(default=None, gt=0)
-    minutos: int | None = Field(default=None, gt=0)
-    defesas: int | None = Field(default=None, gt=0)
-    golos_sofridos: int | None = Field(default=None, gt=0)
-    bolas_paradas_defendidas: int | None = Field(default=None, gt=0)
-    bolas_paradas_sofridas: int | None = Field(default=None, gt=0)
+    equipa_id: int | None = Field(default=None, ge=0)
+    azuis: int | None = Field(default=None, ge=0)
+    amarelos: int | None = Field(default=None, ge=0)
+    cinco_inicial: int | None = Field(default=None, ge=0)
+    minutos: int | None = Field(default=None, ge=0)
+    defesas: int | None = Field(default=None, ge=0)
+    golos_sofridos: int | None = Field(default=None, ge=0)
+    bolas_paradas_defendidas: int | None = Field(default=None, ge=0)
+    bolas_paradas_sofridas: int | None = Field(default=None, ge=0)
 
     @field_validator('nome')
     @classmethod

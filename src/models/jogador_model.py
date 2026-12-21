@@ -7,6 +7,7 @@ from src.models.base import Base
 
 if TYPE_CHECKING:
     from src.models.equipa_model import EquipaModel
+    from src.models.estatistica_jogador_model import EstatisticaJogadorModel
 
 class JogadorModel(Base):
     __tablename__ = 'jogadores'
@@ -29,6 +30,7 @@ class JogadorModel(Base):
     }
 
     equipa: Mapped["EquipaModel"] = relationship(back_populates="jogadores")
+    estatisticas: Mapped[list["EstatisticaJogadorModel"]] = relationship(back_populates="jogador", cascade="all, delete-orphan")
 
 class GuardaRedes(JogadorModel):
     __tablename__ = 'guarda_redes'

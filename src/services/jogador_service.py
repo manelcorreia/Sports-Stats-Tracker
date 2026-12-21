@@ -1,8 +1,8 @@
 from core.exceptions import EquipaNaoExisteError, JogadorNaoExisteError
+from models.jogador_model import JogadorModel
 from repositories.equipa_repository import EquipaRepository
 from repositories.jogador_repository import JogadorRepository
-from schemas.jogador_schema import JogadorCreate, JogadorCampoResponse, GuardaRedesResponse, JogadorCampoUpdate, \
-    GuardaRedesUpdate
+from schemas.jogador_schema import JogadorCreate, JogadorCampoResponse, GuardaRedesResponse, JogadorUpdate
 
 
 class JogadorService:
@@ -42,32 +42,21 @@ class JogadorService:
         else:
             return JogadorCampoResponse.model_validate(jogador)
 
-    def editar_jogador_campo(self, dados: JogadorCampoUpdate, jogador_nome: str) -> JogadorCampoResponse:
+    def editar_jogador(self, dados: JogadorUpdate, jogador_nome: str) -> JogadorCampoResponse | GuardaRedesResponse:
         jogador = self.repo.obter_jogador_por_nome(jogador_nome)
         if jogador is None:
             raise JogadorNaoExisteError("Não existe jogador com esse nome")
-        dados_ = dados.model_dump(exclude_unset=True)
+
+        dados_ = dados.model_dump(exclude_unset=True, exclude_none=True)
+
+        if "equipa_id" in dados_ and self.repo_equipa.obter_equipa_por_id(dados_["equipa_id"]) is None:
+            raise EquipaNaoExisteError("Não existe essa equipa")
 
         try:
-            jogador_devolver = self.repo.editar_jogador(dados_, jogador.nome)
+            jogador = self.repo.editar_jogador(dados_, jogador.nome)
             self.session.commit()
-            self.session.refresh(jogador_devolver)
-            return JogadorCampoResponse.model_validate(jogador_devolver)
-        except Exception:
-            self.session.rollback()
-            raise
-
-    def editar_guarda_redes(self, dados: GuardaRedesUpdate, jogador_nome: str) -> GuardaRedesResponse:
-        jogador = self.repo.obter_jogador_por_nome(jogador_nome)
-        if jogador is None:
-            raise JogadorNaoExisteError("Não existe jogador com esse nome")
-        dados_ = dados.model_dump(exclude_unset=True)
-
-        try:
-            jogador_devolver = self.repo.editar_jogador(dados_, jogador.nome)
-            self.session.commit()
-            self.session.refresh(jogador_devolver)
-            return GuardaRedesResponse.model_validate(jogador_devolver)
+            self.session.refresh(jogador)
+            return self._para_response(jogador)
         except Exception:
             self.session.rollback()
             raise
@@ -82,3 +71,9 @@ class JogadorService:
         except Exception:
             self.session.rollback()
             raise
+
+    @staticmethod
+    def _para_response(jogador: JogadorModel) -> JogadorCampoResponse | GuardaRedesResponse:
+        if jogador.posicao == "guarda_redes":
+            return GuardaRedesResponse.model_validate(jogador)
+        return JogadorCampoResponse.model_validate(jogador)

@@ -19,20 +19,10 @@ class JogadorSchema(BaseModel):
 class JogadorCreate(JogadorSchema):
     pass
 
-class JogadorCampoUpdate(JogadorSchema):
+class JogadorUpdate(BaseModel):
     nome: str | None = Field(default=None, min_length=3, max_length=120)
     numero: int | None = Field(default=None, gt=0, le=99)
     equipa_id: int | None = Field(default=None, ge=0)
-    azuis: int | None = Field(default=None, ge=0)
-    amarelos: int | None = Field(default=None, ge=0)
-    cinco_inicial: int | None = Field(default=None, ge=0)
-    minutos: int | None = Field(default=None, ge=0)
-    golos: int | None = Field(default=None, ge=0)
-    assistencias: int | None = Field(default=None, ge=0)
-    recuperacoes_bola: int | None = Field(default=None, ge=0)
-    perdas_bola: int | None = Field(default=None, ge=0)
-    plus_minus: int | None = Field(default=None, ge=0)
-    faltas: int | None = Field(default=None, ge=0)
 
     @field_validator('nome')
     @classmethod
@@ -57,28 +47,6 @@ class JogadorCampoResponse(JogadorSchema):
     perdas_bola: int
     plus_minus: int
     faltas: int
-
-class GuardaRedesUpdate(JogadorSchema):
-    nome: str | None = Field(default=None, min_length=3, max_length=120)
-    numero: int | None = Field(default=None, gt=0, le=99)
-    equipa_id: int | None = Field(default=None, ge=0)
-    azuis: int | None = Field(default=None, ge=0)
-    amarelos: int | None = Field(default=None, ge=0)
-    cinco_inicial: int | None = Field(default=None, ge=0)
-    minutos: int | None = Field(default=None, ge=0)
-    defesas: int | None = Field(default=None, ge=0)
-    golos_sofridos: int | None = Field(default=None, ge=0)
-    bolas_paradas_defendidas: int | None = Field(default=None, ge=0)
-    bolas_paradas_sofridas: int | None = Field(default=None, ge=0)
-
-    @field_validator('nome')
-    @classmethod
-    def validar_nome(cls, valor: str | None) -> str | None:
-        if valor is None:
-            return None
-        if any(l.isdigit() for l in valor):
-            raise ValueError("Nome não pode ter dígitos")
-        return valor
 
 class GuardaRedesResponse(JogadorSchema):
     model_config = ConfigDict(from_attributes=True)

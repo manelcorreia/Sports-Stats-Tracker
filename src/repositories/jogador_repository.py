@@ -7,12 +7,12 @@ class JogadorRepository:
     def __init__(self, session: Session):
         self.session = session
 
-    def novo_jogador_campo(self, nome: str, numero: str, equipa_id: int, posicao: str = "jogador_campo") -> JogadorModel:
+    def novo_jogador_campo(self, nome: str, numero: int, equipa_id: int, posicao: str = "jogador_campo") -> JogadorModel:
         novo = JogadorModel(nome=nome, numero=numero, equipa_id=equipa_id, posicao=posicao)
         self.session.add(novo)
         return novo
 
-    def novo_guarda_redes(self, nome: str, numero: str, equipa_id: int, posicao: str = "guarda_redes") -> JogadorModel:
+    def novo_guarda_redes(self, nome: str, numero: int, equipa_id: int, posicao: str = "guarda_redes") -> JogadorModel:
         novo = JogadorModel(nome=nome, numero=numero, equipa_id=equipa_id, posicao=posicao)
         self.session.add(novo)
         return novo

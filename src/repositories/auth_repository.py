@@ -13,7 +13,7 @@ class AuthRepository:
         return self.session.scalars(comando).one_or_none()
 
     def novo_utilizador(self, email: str, password: str) -> UtilizadorModel:
-        novo = UtilizadorModel(email=email, password=password)
+        novo = UtilizadorModel(email=email, password_hash=password)
         self.session.add(novo)
         return novo
 

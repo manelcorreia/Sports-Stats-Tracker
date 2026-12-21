@@ -24,7 +24,7 @@ class JogadorService:
                 jogador_devolver = GuardaRedesResponse.model_validate(novo_jogador)
 
             if jogador.posicao == "jogador_campo":
-                novo_jogador = self.repo.novo_guarda_redes(nome=jogador.nome, numero=jogador.numero, equipa_id=jogador.equipa_id, posicao=jogador.posicao)
+                novo_jogador = self.repo.novo_jogador_campo(nome=jogador.nome, numero=jogador.numero, equipa_id=jogador.equipa_id, posicao=jogador.posicao)
                 self.session.commit()
                 self.session.refresh(novo_jogador)
                 jogador_devolver = JogadorCampoResponse.model_validate(novo_jogador)

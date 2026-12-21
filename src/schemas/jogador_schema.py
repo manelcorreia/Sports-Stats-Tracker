@@ -1,10 +1,12 @@
+from typing import Literal
+
 from pydantic import BaseModel, Field, ConfigDict, field_validator
 
 
 class JogadorSchema(BaseModel):
     nome: str = Field(min_length=3, max_length=120)
     numero: int = Field(gt=0, le=99)
-    posicao: str = Field(min_length=5, max_length=50)
+    posicao: Literal["guarda_redes, jogador_campo"]
     equipa_id: int = Field(gt=0)
 
     @field_validator('nome')
@@ -14,7 +16,7 @@ class JogadorSchema(BaseModel):
             raise ValueError("Nome não pode ter dígitos")
         return valor
 
-class JogadorCampoCreate(JogadorSchema):
+class JogadorCreate(JogadorSchema):
     pass
 
 class JogadorCampoUpdate(JogadorSchema):
@@ -55,9 +57,6 @@ class JogadorCampoResponse(JogadorSchema):
     perdas_bola: int
     plus_minus: int
     faltas: int
-
-class GuardaRedesCreate(JogadorCampoCreate):
-    pass
 
 class GuardaRedesUpdate(JogadorSchema):
     nome: str | None = Field(default=None, min_length=3, max_length=120)

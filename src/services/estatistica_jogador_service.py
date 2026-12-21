@@ -1,5 +1,6 @@
 from sqlalchemy.orm import Session
 
+from core.estatisticas import ajustar_total
 from core.exceptions import JogoNaoExisteError, JogadorNaoExisteError, EstatisticaNaoExisteError, \
     EstatisticaJaExisteError, JogadorNaoPertenceAoJogoError
 from repositories.estatistica_jogador_repository import EstatisticaJogadorRepository
@@ -14,12 +15,6 @@ class EstatisticaJogadorService:
         self.repo = repo
         self.repo_jogo = repo_jogo
         self.repo_jogador = repo_jogador
-
-    @staticmethod
-    def _ajustar_total(jogador, campo: str, diferenca: int) -> None:
-        # nem todos os jogadores têm todos os campos (ex.: "golos" só existe no jogador de campo)
-        if hasattr(jogador, campo):
-            setattr(jogador, campo, getattr(jogador, campo) + diferenca)
 
     def _validar_jogo_e_jogador(self, jogo_id: int, jogador_id: int):
         jogo = self.repo_jogo.obter_jogo_por_id(jogo_id)
@@ -45,7 +40,7 @@ class EstatisticaJogadorService:
         try:
             nova = self.repo.nova_estatistica(jogo_id, jogador_id, **valores)
             for campo, valor in valores.items():
-                self._ajustar_total(jogador, campo, valor)
+                ajustar_total(jogador, campo, valor)
             self.session.commit()
             self.session.refresh(nova)
             return EstatisticaResponse.model_validate(nova)
@@ -65,7 +60,7 @@ class EstatisticaJogadorService:
             for campo, novo in dados_.items():
                 diferenca = novo - getattr(est, campo)
                 setattr(est, campo, novo)
-                self._ajustar_total(jogador, campo, diferenca)
+                ajustar_total(jogador, campo, diferenca)
             self.session.commit()
             self.session.refresh(est)
             return EstatisticaResponse.model_validate(est)
@@ -80,7 +75,7 @@ class EstatisticaJogadorService:
 
         try:
             for campo in CAMPOS_ESTATISTICA:
-                self._ajustar_total(est.jogador, campo, -getattr(est, campo))
+                ajustar_total(est.jogador, campo, -getattr(est, campo))
             self.repo.apagar_estatistica(jogo_id, jogador_id)
             self.session.commit()
         except Exception:

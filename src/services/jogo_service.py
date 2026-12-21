@@ -1,18 +1,24 @@
-from core.exceptions import CampeonatoNaoExisteError, EquipaNaoExisteError, JogoNaoExisteError
+from core.estatisticas import ajustar_total
+from core.exceptions import CampeonatoNaoExisteError, EquipaNaoExisteError, JogoNaoExisteError, JogadorNaoExisteError, \
+    JogadorNaoPertenceAoJogoError, EstatisticaJaExisteError
 from models.equipa_model import EquipaModel
 from repositories.campeonato_repository import CampeonatoRepository
 from repositories.equipa_repository import EquipaRepository
+from repositories.estatistica_jogador_repository import EstatisticaJogadorRepository
+from repositories.jogador_repository import JogadorRepository
 from repositories.jogo_repository import JogoRepository
 from schemas.estatistica_schema import CAMPOS_ESTATISTICA
 from schemas.jogo_schema import JogoCreate, JogoResponse, JogoUpdate
 
 
 class JogoService:
-    def __init__(self, session, repo: JogoRepository, repo_campeonato: CampeonatoRepository, repo_equipa: EquipaRepository):
+    def __init__(self, session, repo: JogoRepository, repo_campeonato: CampeonatoRepository, repo_equipa: EquipaRepository, repo_jogador: JogadorRepository, repo_estatistica: EstatisticaJogadorRepository):
         self.session = session
         self.repo = repo
         self.repo_campeonato = repo_campeonato
         self.repo_equipa = repo_equipa
+        self.repo_jogador = repo_jogador
+        self.repo_estatistica = repo_estatistica
 
     def novo_jogo(self, jogo: JogoCreate) -> JogoResponse:
         if self.repo_campeonato.obter_por_id(jogo.campeonato_id) is None:
@@ -23,6 +29,20 @@ class JogoService:
         if equipa_casa is None or equipa_fora is None:
             raise EquipaNaoExisteError("Não existe essa equipa")
 
+        # validar todas as estatísticas ANTES de mexer em qualquer coisa
+        ids = [e.jogador_id for e in jogo.estatisticas]
+        if len(ids) != len(set(ids)):
+            raise EstatisticaJaExisteError("Há jogadores repetidos nas estatísticas")
+
+        jogadores = {}
+        for e in jogo.estatisticas:
+            jogador = self.repo_jogador.obter_jogador_por_id(e.jogador_id)
+            if jogador is None:
+                raise JogadorNaoExisteError("Esse jogador não existe")
+            if jogador.equipa_id not in (jogo.equipa_casa_id, jogo.equipa_fora_id):
+                raise JogadorNaoPertenceAoJogoError("Esse jogador não joga nesse jogo")
+            jogadores[e.jogador_id] = jogador
+
         try:
             self._aplicar_resultado(equipa_casa, equipa_fora, jogo.golos_casa, jogo.golos_fora, +1)
             novo = self.repo.novo_jogo(
@@ -30,6 +50,14 @@ class JogoService:
                 equipa_casa_id=jogo.equipa_casa_id, equipa_fora_id=jogo.equipa_fora_id,
                 campeonato_id=jogo.campeonato_id,
             )
+            self.session.flush()
+
+            for e in jogo.estatisticas:
+                valores = e.model_dump(exclude={"jogador_id"})
+                self.repo_estatistica.nova_estatistica(novo.id, e.jogador_id, **valores)
+                for campo, valor in valores.items():
+                    ajustar_total(jogadores[e.jogador_id], campo, valor)
+
             self.session.commit()
             self.session.refresh(novo)
             return JogoResponse.model_validate(novo)
@@ -79,8 +107,7 @@ class JogoService:
             self._aplicar_resultado(jogo.equipa_casa, jogo.equipa_fora, jogo.golos_casa, jogo.golos_fora, -1)
             for est in jogo.estatisticas:
                 for campo in CAMPOS_ESTATISTICA:
-                    if hasattr(est.jogador, campo):
-                        setattr(est.jogador, campo, getattr(est.jogador, campo) - getattr(est, campo))
+                    ajustar_total(est.jogador, campo, -getattr(est, campo))
             self.repo.apagar_jogo(jogo.id)
             self.session.commit()
         except Exception:

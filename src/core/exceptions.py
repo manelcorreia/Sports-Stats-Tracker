@@ -7,7 +7,7 @@ class TokenInvalidoError(AutenticacaoError):
 class PermissaoNegadaError(AutenticacaoError):
     pass
 
-class CredenciaisInvalidas(Exception):
+class CredenciaisInvalidas(AutenticacaoError):
     pass
 
 class UtilizadorNaoEncontradoError(Exception):

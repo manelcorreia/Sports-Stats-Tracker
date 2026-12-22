@@ -13,7 +13,7 @@ class JogadorModel(Base):
     __tablename__ = 'jogadores'
 
     id: Mapped[int] = mapped_column(primary_key=True)
-    nome: Mapped[str] = mapped_column(String(120))
+    nome: Mapped[str] = mapped_column(String(120), unique=True)
     numero: Mapped[int]
     azuis: Mapped[int] = mapped_column(default=0)
     amarelos: Mapped[int] = mapped_column(default=0)

@@ -1,9 +1,12 @@
+from datetime import timedelta
+
 from sqlalchemy.orm import Session
 
-from core.exceptions import CredenciaisInvalidas, UtilizadorNaoEncontradoError
-from core.security import hash_password
+from core.config import ACCESS_TOKEN_MINUTES, REFRESH_TOKEN_DAYS
+from core.exceptions import CredenciaisInvalidas, UtilizadorNaoEncontradoError, TokenInvalidoError
+from core.security import hash_password, criar_token, ler_token
 from repositories.auth_repository import AuthRepository
-from schemas.utilizador_schema import UtilizadorCreate, UtilizadorResponse, UtilizadorUpdate
+from schemas.utilizador_schema import UtilizadorCreate, UtilizadorResponse, UtilizadorUpdate, TokenResponse
 
 
 class AuthService:
@@ -86,7 +89,7 @@ class AuthService:
             raise
 
     def atribuir_cargo_default_user(self, utilizador_id: int, cargo: str = "user") -> UtilizadorResponse:
-        utilizador = self.repo.obter_utilizador_por_id(cargo)
+        utilizador = self.repo.obter_utilizador_por_id(utilizador_id)
         if utilizador is None:
             raise UtilizadorNaoEncontradoError("Não existe esse utilizador")
 
@@ -98,3 +101,23 @@ class AuthService:
         except Exception:
             self.session.rollback()
             raise
+
+    def refresh(self, refresh_token: str) -> TokenResponse:
+        user_id = ler_token(refresh_token, "refresh")
+        if self.repo.obter_utilizador_por_id(user_id) is None:
+            raise TokenInvalidoError("Token invalido ou expirado")
+        return self._tokens(user_id)
+
+    def utilizador_do_token(self, access_token: str) -> UtilizadorResponse:
+        user_id = ler_token(access_token, "access")
+        user = self.repo.obter_utilizador_por_id(user_id)
+        if user is None:
+            raise TokenInvalidoError("Token invalido ou expirado")
+        return UtilizadorResponse.model_validate(user)
+
+    @staticmethod
+    def _tokens(utilizador_id: int) -> TokenResponse:
+        return TokenResponse(
+            access_token=criar_token(utilizador_id, "access", timedelta(minutes=ACCESS_TOKEN_MINUTES)),
+            refresh_token=criar_token(utilizador_id, "refresh", timedelta(days=REFRESH_TOKEN_DAYS))
+        )

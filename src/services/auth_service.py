@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 
 from core.config import ACCESS_TOKEN_MINUTES, REFRESH_TOKEN_DAYS
 from core.exceptions import CredenciaisInvalidas, UtilizadorNaoEncontradoError, TokenInvalidoError
-from core.security import hash_password, criar_token, ler_token
+from core.security import hash_password, criar_token, ler_token, verify_password
 from repositories.auth_repository import AuthRepository
 from schemas.utilizador_schema import UtilizadorCreate, UtilizadorResponse, UtilizadorUpdate, TokenResponse
 
@@ -26,6 +26,16 @@ class AuthService:
         except Exception:
             self.session.rollback()
             raise
+
+    def login(self, email: str, password: str) -> TokenResponse:
+        utilizador = self.repo.obter_por_email(email)
+        if utilizador is None:
+            raise CredenciaisInvalidas("Credenciais Inválidas")
+
+        if not verify_password(password, utilizador.password_hash):
+            raise CredenciaisInvalidas("Credenciais Inválidas")
+
+        return self._tokens(utilizador.id)
 
     def editar_utilizador(self, dados: UtilizadorUpdate, utilizador_id: int) -> UtilizadorResponse:
         utilizador = self.repo.obter_utilizador_por_id(utilizador_id)

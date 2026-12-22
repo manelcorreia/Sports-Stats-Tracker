@@ -37,10 +37,7 @@ class JogadorService:
         jogador = self.repo.obter_jogador_por_nome(jogador_nome)
         if jogador is None:
             raise JogadorNaoExisteError("Não existe jogador com esse nome")
-        if jogador.posicao == "guarda_redes":
-            return GuardaRedesResponse.model_validate(jogador)
-        else:
-            return JogadorCampoResponse.model_validate(jogador)
+        return self._para_response(jogador)
 
     def editar_jogador(self, dados: JogadorUpdate, jogador_nome: str) -> JogadorCampoResponse | GuardaRedesResponse:
         jogador = self.repo.obter_jogador_por_nome(jogador_nome)

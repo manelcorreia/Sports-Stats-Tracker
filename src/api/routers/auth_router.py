@@ -19,7 +19,7 @@ def registo(novo: UtilizadorCreate, service: AuthServiceDep) -> UtilizadorRespon
 def login(form: OAuthFormDep, service: AuthServiceDep) -> TokenResponse:
     return service.login(form.username, form.password)
 
-@router.post("/editar_user", response_model=UtilizadorResponse, status_code=status.HTTP_200_OK)
+@router.patch("/editar_user", response_model=UtilizadorResponse, status_code=status.HTTP_200_OK)
 def editar_user(utilizador: CurrentUser, update: UtilizadorUpdate, service: AuthServiceDep) -> UtilizadorResponse:
     return service.editar_utilizador(update, utilizador.id)
 
@@ -27,15 +27,15 @@ def editar_user(utilizador: CurrentUser, update: UtilizadorUpdate, service: Auth
 def apagar_user(utilizador: CurrentUser, service: AuthServiceDep) -> None:
     return service.apagar_utilizador(utilizador.id)
 
-@router.post("/atribuir_cargo_responsavel", response_model=UtilizadorResponse, status_code=status.HTTP_200_OK)
+@router.patch("/atribuir_cargo_responsavel", response_model=UtilizadorResponse, status_code=status.HTTP_200_OK)
 def atribuir_cargo_responsavel(_: AdminDep, utilizador_id: int, service: AuthServiceDep) -> UtilizadorResponse:
     return service.atribuir_cargo_responsavel_equipa(utilizador_id)
 
-@router.post("/atribuir_cargo_admin", response_model=UtilizadorResponse, status_code=status.HTTP_200_OK)
+@router.patch("/atribuir_cargo_admin", response_model=UtilizadorResponse, status_code=status.HTTP_200_OK)
 def atribuir_cargo_admin(_: AdminDep, utilizador_id: int, service: AuthServiceDep) ->UtilizadorResponse:
     return service.atribuir_cargo_admin(utilizador_id)
 
-@router.post("/atribuir_cargo_default", response_model=UtilizadorResponse, status_code=status.HTTP_200_OK)
+@router.patch("/atribuir_cargo_default", response_model=UtilizadorResponse, status_code=status.HTTP_200_OK)
 def atribuir_cargo_default(_: AdminDep, utilizador_id: int, service: AuthServiceDep) -> UtilizadorResponse:
     return service.atribuir_cargo_default_user(utilizador_id)
 

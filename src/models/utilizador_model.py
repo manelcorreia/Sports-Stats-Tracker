@@ -1,4 +1,4 @@
-from sqlalchemy import String
+from sqlalchemy import String, ForeignKey
 from sqlalchemy.orm import mapped_column, Mapped
 
 from src.models.base import Base
@@ -12,3 +12,4 @@ class UtilizadorModel(Base):
     password_hash: Mapped[str] = mapped_column(String(250))
     cargo: Mapped[str] = mapped_column(String(6), default='user')
 
+    equipa_id: Mapped[int] = mapped_column(ForeignKey('equipas.id'), nullable=True)

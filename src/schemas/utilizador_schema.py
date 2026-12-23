@@ -63,6 +63,7 @@ class UtilizadorResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     id: int
+    equipa_id: int
 
 class TokenResponse(BaseModel):
     access_token: str

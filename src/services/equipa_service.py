@@ -1,9 +1,10 @@
 from sqlalchemy.orm import Session
 
-from core.exceptions import CampeonatoNaoExisteError, EquipaNaoExisteError
+from core.exceptions import CampeonatoNaoExisteError, EquipaNaoExisteError, PermissaoNegadaError
 from repositories.campeonato_repository import CampeonatoRepository
 from repositories.equipa_repository import EquipaRepository
 from schemas.equipa_schema import EquipaCreate, EquipaResponse, EquipaUpdate
+from schemas.utilizador_schema import UtilizadorResponse
 
 
 class EquipaService:
@@ -31,8 +32,10 @@ class EquipaService:
             raise EquipaNaoExisteError("Não existe essa equipa")
         return EquipaResponse.model_validate(equipa)
 
-    def editar_equipa(self, dados: EquipaUpdate, equipa_nome: str) -> EquipaResponse:
+    def editar_equipa(self, utilizador: UtilizadorResponse, dados: EquipaUpdate, equipa_nome: str) -> EquipaResponse:
         equipa = self.ver_equipa_por_nome(equipa_nome)
+        if utilizador.equipa_id != equipa.id:
+            raise PermissaoNegadaError("Não é responsavel desta equipa")
         dados_ = dados.model_dump(exclude_unset=True)
         try:
             equipa_editada = self.repo.editar_equipa(dados_, equipa.nome)

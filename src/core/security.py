@@ -17,7 +17,7 @@ def verify_password(password: str, password_hashed: str) -> bool:
 def criar_token(utilizador_id: int, tipo: str, validade: timedelta) -> str:
     agora = datetime.now(timezone.utc)
     payload = {
-        "sub": utilizador_id,
+        "sub": str(utilizador_id),
         "type": tipo,
         "iat": agora,
         "exp": agora + validade

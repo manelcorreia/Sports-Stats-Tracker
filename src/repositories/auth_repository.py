@@ -32,9 +32,10 @@ class AuthRepository:
         utilizador = self.obter_utilizador_por_id(utilizador_id)
         self.session.delete(utilizador)
 
-    def atribuir_cargo_responsavel_equipa(self, cargo: str, utilizador_id: int) -> UtilizadorModel:
+    def atribuir_cargo_responsavel_equipa(self, cargo: str, utilizador_id: int, equipa_id: int) -> UtilizadorModel:
         utilizador = self.obter_utilizador_por_id(utilizador_id)
         setattr(utilizador, "cargo", cargo)
+        setattr(utilizador, "equipa_id", equipa_id)
         return utilizador
 
     def atribuir_cargo_admin(self, cargo: str, utilizador_id: int) -> UtilizadorModel:

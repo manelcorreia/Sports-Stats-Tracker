@@ -77,13 +77,13 @@ class AuthService:
             self.session.rollback()
             raise
 
-    def atribuir_cargo_responsavel_equipa(self, utilizador_id: int, cargo: str = "responsavel_equipa") -> UtilizadorResponse:
+    def atribuir_cargo_responsavel_equipa(self, utilizador_id: int, equipa_id: int, cargo: str = "responsavel_equipa") -> UtilizadorResponse:
         utilizador = self.repo.obter_utilizador_por_id(utilizador_id)
         if utilizador is None:
             raise UtilizadorNaoEncontradoError("Não existe esse utilizador")
 
         try:
-            utilizador_editado = self.repo.atribuir_cargo_responsavel_equipa(cargo, utilizador_id)
+            utilizador_editado = self.repo.atribuir_cargo_responsavel_equipa(cargo, utilizador_id, equipa_id)
             self.session.commit()
             self.session.refresh(utilizador_editado)
             return UtilizadorResponse.model_validate(utilizador_editado)

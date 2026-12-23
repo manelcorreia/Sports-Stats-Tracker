@@ -3,16 +3,19 @@ from datetime import timedelta
 from sqlalchemy.orm import Session
 
 from core.config import ACCESS_TOKEN_MINUTES, REFRESH_TOKEN_DAYS
-from core.exceptions import CredenciaisInvalidas, UtilizadorNaoEncontradoError, TokenInvalidoError
+from core.exceptions import CredenciaisInvalidas, UtilizadorNaoEncontradoError, TokenInvalidoError, \
+    DemasiadasTentativasLogin
+from core.rate_limit import LimitadorTentativas
 from core.security import hash_password, criar_token, ler_token, verify_password
 from repositories.auth_repository import AuthRepository
 from schemas.utilizador_schema import UtilizadorCreate, UtilizadorResponse, UtilizadorUpdate, TokenResponse
 
 
 class AuthService:
-    def __init__(self, session: Session, repo: AuthRepository):
+    def __init__(self, session: Session, repo: AuthRepository, limitador: LimitadorTentativas):
         self.session = session
         self.repo = repo
+        self.limitador = limitador
 
     def registar(self, utilizador: UtilizadorCreate) -> UtilizadorResponse:
         if self.repo.obter_por_email(str(utilizador.email)) is not None:
@@ -28,13 +31,17 @@ class AuthService:
             raise
 
     def login(self, email: str, password: str) -> TokenResponse:
+        if self.limitador.bloqueado(email):
+            raise DemasiadasTentativasLogin("Login bloqueado por demasiadas tentativas")
         utilizador = self.repo.obter_por_email(email)
         if utilizador is None:
             raise CredenciaisInvalidas("Credenciais Inválidas")
 
         if not verify_password(password, utilizador.password_hash):
+            self.limitador.registar_falha(email)
             raise CredenciaisInvalidas("Credenciais Inválidas")
 
+        self.limitador.limpar_falhas(email)
         return self._tokens(utilizador.id)
 
     def editar_utilizador(self, dados: UtilizadorUpdate, utilizador_id: int) -> UtilizadorResponse:

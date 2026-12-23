@@ -6,6 +6,7 @@ from sqlalchemy.orm import Session
 
 from core.engine import SessionLocal
 from core.exceptions import PermissaoNegadaError
+from core.rate_limit import LimitadorTentativas
 from repositories.auth_repository import AuthRepository
 from repositories.campeonato_repository import CampeonatoRepository
 from repositories.equipa_repository import EquipaRepository
@@ -21,6 +22,7 @@ from services.jogador_service import JogadorService
 from services.jogo_service import JogoService
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/login")
+limitador = LimitadorTentativas(5, 15 * 60)
 
 def get_db() -> Generator[Session, None, None]:
     db = SessionLocal()
@@ -72,7 +74,7 @@ JogoServiceDep = Annotated[JogoService, Depends(get_jogo_service)]
 
 def get_auth_service(db: DbSession) -> AuthService:
     repo = AuthRepository(db)
-    return AuthService(db, repo)
+    return AuthService(db, repo, limitador)
 
 AuthServiceDep = Annotated[AuthService, Depends(get_auth_service)]
 

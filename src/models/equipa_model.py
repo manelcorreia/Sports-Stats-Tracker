@@ -22,6 +22,7 @@ class EquipaModel(Base):
     golos_sofridos: Mapped[int] = mapped_column(default=0)
 
     campeonato_id: Mapped[int] = mapped_column(ForeignKey('campeonatos.id', ondelete='CASCADE'))
+    responsavel_id: Mapped[int] = mapped_column(ForeignKey('utilizadores.id'), nullable=True)
 
     diferenca_golos: Mapped[int] = mapped_column(
         Computed("golos_marcados - golos_sofridos", persisted=True)

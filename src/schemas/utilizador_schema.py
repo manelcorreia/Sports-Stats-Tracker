@@ -57,6 +57,7 @@ class UtilizadorUpdate(BaseModel):
 
 class UtilizadorComCargo(BaseModel):
     cargo: Literal["responsavel_equipa, admin, user"]
+    equipa_id: int | None = None
 
 class UtilizadorResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)

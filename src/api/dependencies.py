@@ -91,3 +91,5 @@ def require_role(*cargos):
     return verificar
 
 AdminDep = Annotated[UtilizadorResponse, Depends(require_role("admin"))]
+
+AdminOuResponsavelDep = Annotated[UtilizadorResponse, Depends(require_role("admin", "responsavel_equipa"))]

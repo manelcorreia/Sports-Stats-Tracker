@@ -1,6 +1,6 @@
 from fastapi import APIRouter, status
 
-from api.dependencies import AdminDep, EquipaServiceDep
+from api.dependencies import AdminDep, EquipaServiceDep, AdminOuResponsavelDep
 from schemas.equipa_schema import EquipaResponse, EquipaCreate, EquipaUpdate
 
 router = APIRouter(prefix="/equipas", tags=["equipas"])
@@ -10,7 +10,7 @@ def nova_equipa(_: AdminDep, nova: EquipaCreate, service: EquipaServiceDep) -> E
     return service.nova_equipa(nova)
 
 @router.patch("/editar_equipa", response_model=EquipaResponse, status_code=status.HTTP_200_OK)
-def editar_equipa(_: AdminDep, dados: EquipaUpdate, nome_equipa: str, service: EquipaServiceDep) -> EquipaResponse:
+def editar_equipa(_: AdminOuResponsavelDep, dados: EquipaUpdate, nome_equipa: str, service: EquipaServiceDep) -> EquipaResponse:
     return service.editar_equipa(dados, nome_equipa)
 
 @router.delete("/apagar_equipa", status_code=status.HTTP_204_NO_CONTENT)

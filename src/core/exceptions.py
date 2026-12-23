@@ -10,6 +10,9 @@ class PermissaoNegadaError(AutenticacaoError):
 class CredenciaisInvalidas(AutenticacaoError):
     pass
 
+class DemasiadasTentativasLogin(Exception):
+    pass
+
 class UtilizadorNaoEncontradoError(Exception):
     pass
 

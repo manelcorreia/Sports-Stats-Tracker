@@ -37,7 +37,7 @@ class JogadorRepository:
         jogador = self.obter_jogador_por_nome(nome)
         self.session.delete(jogador)
 
-    def jogador_com_mais_golos(self) -> list[JogadorDeCampo] | None:
+    def jogador_com_mais_golos(self) -> list[JogadorDeCampo]:
         maximo = self.session.scalar(select(func.max(JogadorDeCampo.golos)))
         if maximo is None:
             return []
@@ -48,7 +48,7 @@ class JogadorRepository:
         comando = select(JogadorDeCampo).order_by(JogadorDeCampo.golos.desc()).limit(limite)
         return list(self.session.scalars(comando).all())
 
-    def jogador_com_mais_assistencias(self) -> list[JogadorDeCampo] | None:
+    def jogador_com_mais_assistencias(self) -> list[JogadorDeCampo]:
         maximo = self.session.scalar(select(func.max(JogadorDeCampo.assistencias)))
         if maximo is None:
             return []
@@ -57,4 +57,26 @@ class JogadorRepository:
 
     def lista_x_melhores_assistentes(self, limite: int = 10) -> list[JogadorDeCampo]:
         comando = select(JogadorDeCampo).order_by(JogadorDeCampo.assistencias.desc()).limit(limite)
+        return list(self.session.scalars(comando).all())
+
+    def jogador_com_mais_recuperacoes_bola(self) -> list[JogadorDeCampo]:
+        maximo = self.session.scalar(select(func.max(JogadorDeCampo.recuperacoes_bola)))
+        if maximo is None:
+            return []
+        comando = select(JogadorDeCampo).where(JogadorDeCampo.recuperacoes_bola == maximo).order_by(JogadorDeCampo.nome.asc())
+        return list(self.session.scalars(comando).all())
+
+    def jogador_com_menos_perdas_bola(self) -> list[JogadorDeCampo]:
+        minimo = self.session.scalar(select(func.min(JogadorDeCampo.perdas_bola)))
+        if minimo is None:
+            return []
+        comando = select(JogadorDeCampo).where(JogadorDeCampo.perdas_bola == minimo).order_by(JogadorDeCampo.nome.asc())
+        return list(self.session.scalars(comando).all())
+
+    def lista_jogadores_com_mais_recuperacoes_bola(self, limite: int = 10) -> list[JogadorDeCampo]:
+        comando = select(JogadorDeCampo).order_by(JogadorDeCampo.recuperacoes_bola.desc()).limit(limite)
+        return list(self.session.scalars(comando).all())
+
+    def lista_jogadores_com_menos_perdas_bola(self, limite: int = 10) -> list[JogadorDeCampo]:
+        comando = select(JogadorDeCampo).order_by(JogadorDeCampo.perdas_bola.asc()).limit(limite)
         return list(self.session.scalars(comando).all())

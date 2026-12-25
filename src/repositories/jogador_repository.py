@@ -1,4 +1,4 @@
-from sqlalchemy import select
+from sqlalchemy import select, func
 from sqlalchemy.orm import Session
 
 from models.jogador_model import JogadorDeCampo, GuardaRedes, JogadorModel
@@ -36,3 +36,25 @@ class JogadorRepository:
     def apagar_jogador(self, nome: str) -> None:
         jogador = self.obter_jogador_por_nome(nome)
         self.session.delete(jogador)
+
+    def jogador_com_mais_golos(self) -> list[JogadorDeCampo] | None:
+        maximo = self.session.scalar(select(func.max(JogadorDeCampo.golos)))
+        if maximo is None:
+            return []
+        comando = select(JogadorDeCampo).where(JogadorDeCampo.golos == maximo).order_by(JogadorDeCampo.nome.asc())
+        return list(self.session.scalars(comando).all())
+
+    def lista_x_melhores_marcadores(self, limite: int = 10) -> list[JogadorDeCampo]:
+        comando = select(JogadorDeCampo).order_by(JogadorDeCampo.golos.desc()).limit(limite)
+        return list(self.session.scalars(comando).all())
+
+    def jogador_com_mais_assistencias(self) -> list[JogadorDeCampo] | None:
+        maximo = self.session.scalar(select(func.max(JogadorDeCampo.assistencias)))
+        if maximo is None:
+            return []
+        comando = select(JogadorDeCampo).where(JogadorDeCampo.assistencias == maximo).order_by(JogadorDeCampo.nome.asc())
+        return list(self.session.scalars(comando).all())
+
+    def lista_x_melhores_assistentes(self, limite: int = 10) -> list[JogadorDeCampo]:
+        comando = select(JogadorDeCampo).order_by(JogadorDeCampo.assistencias.desc()).limit(limite)
+        return list(self.session.scalars(comando).all())

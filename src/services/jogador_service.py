@@ -69,6 +69,38 @@ class JogadorService:
             self.session.rollback()
             raise
 
+    def jogador_com_mais_golos(self) -> list[JogadorCampoResponse] | None:
+        final = []
+        jogadores = self.repo.jogador_com_mais_golos()
+        for j in jogadores:
+            final.append(JogadorCampoResponse.model_validate(j))
+
+        return final
+
+    def jogador_com_mais_assistencias(self) -> list[JogadorCampoResponse] | None:
+        final = []
+        jogadores = self.repo.jogador_com_mais_assistencias()
+        for j in jogadores:
+            final.append(JogadorCampoResponse.model_validate(j))
+
+        return final
+
+    def lista_x_melhores_marcadores(self, limite: int = 10) -> list[JogadorCampoResponse]:
+        final = []
+        lista = self.repo.lista_x_melhores_marcadores(limite)
+        for j in lista:
+            final.append(JogadorCampoResponse.model_validate(j))
+
+        return final
+
+    def lista_x_melhores_assistentes(self, limite: int = 10) -> list[JogadorCampoResponse]:
+        final = []
+        lista = self.repo.lista_x_melhores_assistentes(limite)
+        for j in lista:
+            final.append(JogadorCampoResponse.model_validate(j))
+
+        return final
+
     @staticmethod
     def _para_response(jogador: JogadorModel) -> JogadorCampoResponse | GuardaRedesResponse:
         if jogador.posicao == "guarda_redes":

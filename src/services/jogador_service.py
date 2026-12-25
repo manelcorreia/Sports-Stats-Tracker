@@ -97,7 +97,7 @@ class JogadorService:
         jogadores = self.repo.lista_jogadores_com_mais_recuperacoes_bola(limite)
         return [JogadorCampoResponse.model_validate(j) for j in jogadores]
 
-    def lista_jogadores_menos_recuperacoes(self, limite: int = 10) -> list[JogadorCampoResponse]:
+    def lista_jogadores_menos_perdas(self, limite: int = 10) -> list[JogadorCampoResponse]:
         jogadores = self.repo.lista_jogadores_com_menos_perdas_bola(limite)
         return [JogadorCampoResponse.model_validate(j) for j in jogadores]
 

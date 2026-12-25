@@ -85,6 +85,22 @@ class JogadorService:
         lista = self.repo.lista_x_melhores_assistentes(limite)
         return [JogadorCampoResponse.model_validate(j) for j in lista]
 
+    def jogador_com_mais_recuperacoes_bola(self) -> list[JogadorCampoResponse]:
+        jogadores = self.repo.jogador_com_mais_recuperacoes_bola()
+        return [JogadorCampoResponse.model_validate(j) for j in jogadores]
+
+    def jogador_com_menos_perdas_bola(self) -> list[JogadorCampoResponse]:
+        jogadores = self.repo.jogador_com_menos_perdas_bola()
+        return [JogadorCampoResponse.model_validate(j) for j in jogadores]
+
+    def lista_jogadores_mais_recuperacoes(self, limite: int = 10) -> list[JogadorCampoResponse]:
+        jogadores = self.repo.lista_jogadores_com_mais_recuperacoes_bola(limite)
+        return [JogadorCampoResponse.model_validate(j) for j in jogadores]
+
+    def lista_jogadores_menos_recuperacoes(self, limite: int = 10) -> list[JogadorCampoResponse]:
+        jogadores = self.repo.lista_jogadores_com_menos_perdas_bola(limite)
+        return [JogadorCampoResponse.model_validate(j) for j in jogadores]
+
     @staticmethod
     def _para_response(jogador: JogadorModel) -> JogadorCampoResponse | GuardaRedesResponse:
         if jogador.posicao == "guarda_redes":

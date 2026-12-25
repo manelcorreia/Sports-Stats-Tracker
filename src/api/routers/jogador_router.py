@@ -1,4 +1,4 @@
-from fastapi import APIRouter, status
+from fastapi import APIRouter, status, Query
 
 from api.dependencies import AdminDep, JogadorServiceDep
 from schemas.jogador_schema import JogadorCampoResponse, GuardaRedesResponse, JogadorCreate, JogadorUpdate
@@ -20,3 +20,19 @@ def apagar_jogador(_: AdminDep, nome: str, service: JogadorServiceDep) -> None:
 @router.get("/{jogador_nome}", response_model=JogadorCampoResponse | GuardaRedesResponse, status_code=status.HTTP_200_OK)
 def ver_jogador(nome_jogador: str, service: JogadorServiceDep) -> JogadorCampoResponse | GuardaRedesResponse:
     return service.ver_jogador_por_nome(nome_jogador)
+
+@router.get("/melhores_marcadores", response_model=list[JogadorCampoResponse], status_code=status.HTTP_200_OK)
+def melhores_marcadores(service: JogadorServiceDep) -> list[JogadorCampoResponse]:
+    return service.jogadores_com_mais_golos()
+
+@router.get("/melhores_assistentes", response_model=list[JogadorCampoResponse], status_code=status.HTTP_200_OK)
+def melhores_assistentes(service: JogadorServiceDep) -> list[JogadorCampoResponse]:
+    return service.jogadores_com_mais_assistencias()
+
+@router.get("/lista_melhores_marcadores", response_model=list[JogadorCampoResponse], status_code=status.HTTP_200_OK)
+def lista_melhores_marcadores(service: JogadorServiceDep, limite: int = Query(default=10, ge=1, le=100, description="Número máximo de jogadores a devolver")) -> list[JogadorCampoResponse]:
+    return service.lista_x_melhores_marcadores(limite)
+
+@router.get("/lista_melhores_assistentes", response_model=list[JogadorCampoResponse], status_code=status.HTTP_200_OK)
+def lista_melhores_assistentes(service: JogadorServiceDep, limite: int = Query(default=10, ge=1, le=100, description="Número máximo de jogadores a devolver")) -> list[JogadorCampoResponse]:
+    return service.lista_x_melhores_assistentes(limite)

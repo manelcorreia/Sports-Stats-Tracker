@@ -52,3 +52,19 @@ def lista_jogadores_com_mais_recuperacoes_bola(service: JogadorServiceDep, limit
 @router.get("/lista_jogadores_menos_perdas_bola", response_model=list[JogadorCampoResponse], status_code=status.HTTP_200_OK)
 def lista_jogadores_com_menos_perdas_bola(service: JogadorServiceDep, limite: int = Query(default=10, ge=1, le=100, description="Número máximo de jogadores a devolver")) -> list[JogadorCampoResponse]:
     return service.lista_jogadores_menos_perdas(limite)
+
+@router.get("/melhor_plus_minus", response_model=list[JogadorCampoResponse], status_code=status.HTTP_200_OK)
+def jogador_com_melhor_plus_minus(service: JogadorServiceDep) -> list[JogadorCampoResponse]:
+    return service.jogador_com_melhor_plus_minus()
+
+@router.get("/menos_faltas", response_model=list[JogadorCampoResponse], status_code=status.HTTP_200_OK)
+def jogador_com_menos_faltas(service: JogadorServiceDep) -> list[JogadorCampoResponse]:
+    return service.jogador_com_menos_faltas()
+
+@router.get("/lista_{limite}_jogadores_melhor_plus_minus", response_model=list[JogadorCampoResponse], status_code=status.HTTP_200_OK)
+def lista_x_com_melhor_plus_minus(service: JogadorServiceDep, limite: int = Query(default=10, ge=1, le=100, description="Número máximo de jogadores a devolver")) -> list[JogadorCampoResponse]:
+    return service.lista_com_x_jogadores_com_melhor_plus_minus(limite)
+
+@router.get("/lista_{limite}_jogadores_menos_faltas", response_model=list[JogadorCampoResponse], status_code=status.HTTP_200_OK)
+def lista_x_com_menos_faltas(service: JogadorServiceDep, limite: int = Query(default=10, ge=1, le=100, description="Número máximo de jogadores a devolver")) -> list[JogadorCampoResponse]:
+    return service.lista_com_x_jogadores_com_menos_faltas(limite)

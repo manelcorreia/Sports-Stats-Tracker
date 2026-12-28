@@ -117,6 +117,38 @@ class JogadorService:
         jogadores = self.repo.lista_x_jogadores_com_menos_faltas(limite)
         return [JogadorCampoResponse.model_validate(j) for j in jogadores]
 
+    def guarda_redes_com_mais_defesas(self) -> list[GuardaRedesResponse]:
+        jogadores = self.repo.guarda_redes_com_mais_defesas()
+        return [GuardaRedesResponse.model_validate(g) for g in jogadores]
+
+    def guarda_redes_com_menos_golos_sofridos(self) -> list[GuardaRedesResponse]:
+        jogadores = self.repo.guarda_redes_com_menos_golos_sofridos()
+        return [GuardaRedesResponse.model_validate(g) for g in jogadores]
+
+    def guarda_redes_com_mais_bolas_paradas_defendidas(self) -> list[GuardaRedesResponse]:
+        jogadores = self.repo.guarda_redes_com_mais_bolas_paradas_defendidas()
+        return [GuardaRedesResponse.model_validate(g) for g in jogadores]
+
+    def guarda_redes_com_menos_bolas_paradas_sofridas(self) -> list[GuardaRedesResponse]:
+        jogadores = self.repo.guarda_redes_com_menos_bolas_paradas_sofridas()
+        return [GuardaRedesResponse.model_validate(g) for g in jogadores]
+
+    def lista_x_guarda_redes_com_mais_defesas(self, limite: int = 10) -> list[GuardaRedesResponse]:
+        jogadores = self.repo.lista_x_guarda_redes_com_mais_defesas(limite)
+        return [GuardaRedesResponse.model_validate(g) for g in jogadores]
+
+    def lista_x_guarda_redes_com_menos_golos_sofridos(self, limite: int = 10) -> list[GuardaRedesResponse]:
+        jogadores = self.repo.lista_x_guarda_redes_com_menos_golos_sofridos(limite)
+        return [GuardaRedesResponse.model_validate(g) for g in jogadores]
+
+    def lista_x_guarda_redes_com_mais_bolas_paradas_defendidas(self, limite: int = 10) -> list[GuardaRedesResponse]:
+        jogadores = self.repo.lista_x_guarda_redes_com_mais_bolas_paradas_defendidas(limite)
+        return [GuardaRedesResponse.model_validate(g) for g in jogadores]
+
+    def lista_x_guarda_redes_com_menos_bolas_paradas_sofridas(self, limite: int = 10) -> list[GuardaRedesResponse]:
+        jogadores = self.repo.lista_x_guarda_redes_com_menos_bolas_paradas_sofridas(limite)
+        return [GuardaRedesResponse.model_validate(g) for g in jogadores]
+
     @staticmethod
     def _para_response(jogador: JogadorModel) -> JogadorCampoResponse | GuardaRedesResponse:
         if jogador.posicao == "guarda_redes":

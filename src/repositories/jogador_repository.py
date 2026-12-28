@@ -102,3 +102,47 @@ class JogadorRepository:
     def lista_x_jogadores_com_menos_faltas(self, limite: int = 10) -> list[JogadorDeCampo]:
         comando = select(JogadorDeCampo).order_by(JogadorDeCampo.faltas.asc()).limit(limite)
         return list(self.session.scalars(comando).all())
+
+    def guarda_redes_com_mais_defesas(self) -> list[GuardaRedes]:
+        maximo = self.session.scalar(select(func.max(GuardaRedes.defesas)))
+        if maximo is None:
+            return []
+        comando = select(GuardaRedes).where(GuardaRedes.defesas == maximo).order_by(GuardaRedes.nome.asc())
+        return list(self.session.scalars(comando).all())
+
+    def guarda_redes_com_menos_golos_sofridos(self) -> list[GuardaRedes]:
+        minimo = self.session.scalar(select(func.min(GuardaRedes.golos_sofridos)))
+        if minimo is None:
+            return []
+        comando = select(GuardaRedes).where(GuardaRedes.golos_sofridos == minimo).order_by(GuardaRedes.nome.asc())
+        return list(self.session.scalars(comando).all())
+
+    def guarda_redes_com_mais_bolas_paradas_defendidas(self) -> list[GuardaRedes]:
+        maximo = self.session.scalar(select(func.max(GuardaRedes.bolas_paradas_defendidas)))
+        if maximo is None:
+            return []
+        comando = select(GuardaRedes).where(GuardaRedes.bolas_paradas_defendidas == maximo).order_by(GuardaRedes.nome.asc())
+        return list(self.session.scalars(comando).all())
+
+    def guarda_redes_com_menos_bolas_paradas_sofridas(self) -> list[GuardaRedes]:
+        minimo = self.session.scalar(select(func.min(GuardaRedes.bolas_paradas_sofridas)))
+        if minimo is None:
+            return []
+        comando = select(GuardaRedes).where(GuardaRedes.bolas_paradas_sofridas == minimo).order_by(GuardaRedes.nome.asc())
+        return list(self.session.scalars(comando).all())
+
+    def lista_x_guarda_redes_com_mais_defesas(self, limite: int = 10) -> list[GuardaRedes]:
+        comando = select(GuardaRedes).order_by(GuardaRedes.defesas.desc()).limit(limite)
+        return list(self.session.scalars(comando).all())
+
+    def lista_x_guarda_redes_com_menos_golos_sofridos(self, limite: int = 10) -> list[GuardaRedes]:
+        comando = select(GuardaRedes).order_by(GuardaRedes.golos_sofridos.asc()).limit(limite)
+        return list(self.session.scalars(comando).all())
+
+    def lista_x_guarda_redes_com_mais_bolas_paradas_defendidas(self, limite: int = 10) -> list[GuardaRedes]:
+        comando = select(GuardaRedes).order_by(GuardaRedes.bolas_paradas_defendidas.desc()).limit(limite)
+        return list(self.session.scalars(comando).all())
+
+    def lista_x_guarda_redes_com_menos_bolas_paradas_sofridas(self, limite: int = 10) -> list[GuardaRedes]:
+        comando = select(GuardaRedes).order_by(GuardaRedes.bolas_paradas_sofridas.asc()).limit(limite)
+        return list(self.session.scalars(comando).all())

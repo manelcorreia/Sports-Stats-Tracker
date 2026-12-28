@@ -68,3 +68,35 @@ def lista_x_com_melhor_plus_minus(service: JogadorServiceDep, limite: int = Quer
 @router.get("/lista_{limite}_jogadores_menos_faltas", response_model=list[JogadorCampoResponse], status_code=status.HTTP_200_OK)
 def lista_x_com_menos_faltas(service: JogadorServiceDep, limite: int = Query(default=10, ge=1, le=100, description="Número máximo de jogadores a devolver")) -> list[JogadorCampoResponse]:
     return service.lista_com_x_jogadores_com_menos_faltas(limite)
+
+@router.get("/guarda_redes_mais_defesas", response_model=list[GuardaRedesResponse], status_code=status.HTTP_200_OK)
+def guarda_redes_mais_defesas(service: JogadorServiceDep) -> list[GuardaRedesResponse]:
+    return service.guarda_redes_com_mais_defesas()
+
+@router.get("/guarda_redes_menos_defesas", response_model=list[GuardaRedesResponse], status_code=status.HTTP_200_OK)
+def guarda_redes_menos_golos_sofridos(service: JogadorServiceDep) -> list[GuardaRedesResponse]:
+    return service.guarda_redes_com_menos_golos_sofridos()
+
+@router.get("/guarda_redes_mais_bolas_paradas_defendidas", response_model=list[GuardaRedesResponse], status_code=status.HTTP_200_OK)
+def guarda_redes_mais_bolas_paradas_defendidas(service: JogadorServiceDep) -> list[GuardaRedesResponse]:
+    return service.guarda_redes_com_mais_bolas_paradas_defendidas()
+
+@router.get("/guarda_redes_menos_bolas_paradas_sofridas", response_model=list[GuardaRedesResponse], status_code=status.HTTP_200_OK)
+def guarda_redes_menos_bolas_paradas_sofridas(service: JogadorServiceDep) -> list[GuardaRedesResponse]:
+    return service.guarda_redes_com_menos_bolas_paradas_sofridas()
+
+@router.get("/lista_{limite}_guarda_redes_mais_defesas", response_model=list[GuardaRedesResponse], status_code=status.HTTP_200_OK)
+def lista_x_guarda_redes_mais_defesas(service: JogadorServiceDep, limite: int = Query(default=10, ge=1, le=100, description="Número máximo de jogadores a devolver")) -> list[GuardaRedesResponse]:
+    return service.lista_x_guarda_redes_com_mais_defesas(limite)
+
+@router.get("/lista_{limite}_guarda_redes_menos_golos_sofridos", response_model=list[GuardaRedesResponse], status_code=status.HTTP_200_OK)
+def lista_x_guarda_redes_menos_sofridos(service: JogadorServiceDep, limite: int = Query(default=10, ge=1, le=100, description="Número máximo de jogadores a devolver")) -> list[GuardaRedesResponse]:
+    return service.lista_x_guarda_redes_com_menos_golos_sofridos(limite)
+
+@router.get("/lista_{limite}_guarda_redes_mais_bolas_paradas_defendidas", response_model=list[GuardaRedesResponse], status_code=status.HTTP_200_OK)
+def lista_x_guarda_redes_mais_bolas_paradas_defendidas(service: JogadorServiceDep, limite: int = Query(default=10, ge=1, le=100, description="Número máximo de jogadores a devolver")) -> list[GuardaRedesResponse]:
+    return service.lista_x_guarda_redes_com_mais_bolas_paradas_defendidas(limite)
+
+@router.get("/lista_{limite}_guarda_redes_menos_bolas_paradas_sofridas", response_model=list[GuardaRedesResponse], status_code=status.HTTP_200_OK)
+def lista_x_guarda_redes_menos_bolas_paradas_sofridas(service: JogadorServiceDep, limite: int = Query(default=10, ge=1, le=100, description="Número máximo de jogadores a devolver")) -> list[GuardaRedesResponse]:
+    return service.lista_x_guarda_redes_com_menos_bolas_paradas_sofridas(limite)

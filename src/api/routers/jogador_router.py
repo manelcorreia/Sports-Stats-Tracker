@@ -1,7 +1,8 @@
 from fastapi import APIRouter, status, Query
 
 from api.dependencies import AdminDep, JogadorServiceDep
-from schemas.jogador_schema import JogadorCampoResponse, GuardaRedesResponse, JogadorCreate, JogadorUpdate
+from schemas.jogador_schema import JogadorCampoResponse, GuardaRedesResponse, JogadorCreate, JogadorUpdate, \
+    JogadorResponse
 
 router = APIRouter(prefix="/jogadores", tags=["jogadores"])
 
@@ -100,3 +101,35 @@ def lista_x_guarda_redes_mais_bolas_paradas_defendidas(service: JogadorServiceDe
 @router.get("/lista_{limite}_guarda_redes_menos_bolas_paradas_sofridas", response_model=list[GuardaRedesResponse], status_code=status.HTTP_200_OK)
 def lista_x_guarda_redes_menos_bolas_paradas_sofridas(service: JogadorServiceDep, limite: int = Query(default=10, ge=1, le=100, description="Número máximo de jogadores a devolver")) -> list[GuardaRedesResponse]:
     return service.lista_x_guarda_redes_com_menos_bolas_paradas_sofridas(limite)
+
+@router.get("/mais_minutos", response_model=list[JogadorResponse], status_code=status.HTTP_200_OK)
+def ver_jogador_mais_minutos(service: JogadorServiceDep) -> list[JogadorResponse]:
+    return service.ver_jogador_com_mais_minutos()
+
+@router.get("/de_campo/mais_minutos", response_model=list[JogadorCampoResponse], status_code=status.HTTP_200_OK)
+def ver_jogador_campo_mais_minutos(service: JogadorServiceDep) -> list[JogadorCampoResponse]:
+    return service.ver_jogador_campo_com_mais_minutos()
+
+@router.get("/menos_azuis", response_model=list[JogadorResponse], status_code=status.HTTP_200_OK)
+def ver_jogador_menos_azuis(service: JogadorServiceDep) -> list[JogadorResponse]:
+    return service.ver_jogador_com_menos_azuis()
+
+@router.get("/de_campo/menos_azuis", response_model=list[JogadorCampoResponse], status_code=status.HTTP_200_OK)
+def ver_jogador_campo_menos_azuis(service: JogadorServiceDep) -> list[JogadorCampoResponse]:
+    return service.ver_jogador_campo_com_menos_azuis()
+
+@router.get("/menos_amarelos", response_model=list[JogadorResponse], status_code=status.HTTP_200_OK)
+def ver_jogador_menos_amarelos(service: JogadorServiceDep) -> list[JogadorResponse]:
+    return service.ver_jogador_com_menos_amarelos()
+
+@router.get("/de_campo/menos_amarelos", response_model=list[JogadorCampoResponse], status_code=status.HTTP_200_OK)
+def ver_jogador_campo_menos_amarelos(service: JogadorServiceDep) -> list[JogadorCampoResponse]:
+    return service.ver_jogador_campo_com_menos_amarelos()
+
+@router.get("/mais_5_inicial", response_model=list[JogadorResponse], status_code=status.HTTP_200_OK)
+def ver_jogador_mais_5_inicial(service: JogadorServiceDep) -> list[JogadorResponse]:
+    return service.ver_jogador_com_mais_5_iniciais()
+
+@router.get("/de_campo/mais_5_inicial", response_model=list[JogadorCampoResponse], status_code=status.HTTP_200_OK)
+def ver_jogador_campo_mais_5_inicial(service: JogadorServiceDep) -> list[JogadorCampoResponse]:
+    return service.ver_jogador_campo_com_mais_5_iniciais()

@@ -1,10 +1,10 @@
 from sqlalchemy.orm import Session
 
-from core.exceptions import CampeonatoNaoExisteError, EquipaNaoExisteError, PermissaoNegadaError
-from repositories.campeonato_repository import CampeonatoRepository
-from repositories.equipa_repository import EquipaRepository
-from schemas.equipa_schema import EquipaCreate, EquipaResponse, EquipaUpdate
-from schemas.utilizador_schema import UtilizadorResponse
+from src.core.exceptions import CampeonatoNaoExisteError, EquipaNaoExisteError, PermissaoNegadaError
+from src.repositories.campeonato_repository import CampeonatoRepository
+from src.repositories.equipa_repository import EquipaRepository
+from src.schemas.equipa_schema import EquipaCreate, EquipaResponse, EquipaUpdate
+from src.schemas.utilizador_schema import UtilizadorResponse
 
 
 class EquipaService:

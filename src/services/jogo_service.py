@@ -1,14 +1,14 @@
-from core.estatisticas import ajustar_total
-from core.exceptions import CampeonatoNaoExisteError, EquipaNaoExisteError, JogoNaoExisteError, JogadorNaoExisteError, \
+from src.core.estatisticas import ajustar_total
+from src.core.exceptions import CampeonatoNaoExisteError, EquipaNaoExisteError, JogoNaoExisteError, JogadorNaoExisteError, \
     JogadorNaoPertenceAoJogoError, EstatisticaJaExisteError
-from models.equipa_model import EquipaModel
-from repositories.campeonato_repository import CampeonatoRepository
-from repositories.equipa_repository import EquipaRepository
-from repositories.estatistica_jogador_repository import EstatisticaJogadorRepository
-from repositories.jogador_repository import JogadorRepository
-from repositories.jogo_repository import JogoRepository
-from schemas.estatistica_schema import CAMPOS_ESTATISTICA
-from schemas.jogo_schema import JogoCreate, JogoResponse, JogoUpdate
+from src.models.equipa_model import EquipaModel
+from src.repositories.campeonato_repository import CampeonatoRepository
+from src.repositories.equipa_repository import EquipaRepository
+from src.repositories.estatistica_jogador_repository import EstatisticaJogadorRepository
+from src.repositories.jogador_repository import JogadorRepository
+from src.repositories.jogo_repository import JogoRepository
+from src.schemas.estatistica_schema import CAMPOS_ESTATISTICA
+from src.schemas.jogo_schema import JogoCreate, JogoResponse, JogoUpdate
 
 
 class JogoService:

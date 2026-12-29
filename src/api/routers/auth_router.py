@@ -3,8 +3,8 @@ from typing import Annotated
 from fastapi import APIRouter, status, Depends
 from fastapi.security import OAuth2PasswordRequestForm
 
-from api.dependencies import AuthServiceDep, AdminDep, CurrentUser
-from schemas.utilizador_schema import TokenResponse, UtilizadorResponse, UtilizadorCreate, UtilizadorUpdate, \
+from src.api.dependencies import AuthServiceDep, AdminDep, CurrentUser
+from src.schemas.utilizador_schema import TokenResponse, UtilizadorResponse, UtilizadorCreate, UtilizadorUpdate, \
     RefreshRequest
 
 router = APIRouter(prefix="/auth", tags=["auth"])

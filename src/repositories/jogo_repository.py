@@ -2,7 +2,7 @@ from datetime import datetime
 
 from sqlalchemy.orm import Session
 
-from models.jogo_model import JogoModel
+from src.models.jogo_model import JogoModel
 
 
 class JogoRepository:

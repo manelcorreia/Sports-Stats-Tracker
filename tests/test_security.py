@@ -2,8 +2,8 @@ from datetime import timedelta
 
 import pytest
 
-from core.exceptions import TokenInvalidoError
-from core.security import criar_token, ler_token
+from src.core.exceptions import TokenInvalidoError
+from src.core.security import criar_token, ler_token
 from src.core.security import hash_password, verify_password
 
 # password e hash

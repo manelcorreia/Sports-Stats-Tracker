@@ -1,7 +1,7 @@
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from models.campeonato_model import CampeonatoModel
+from src.models.campeonato_model import CampeonatoModel
 
 
 class CampeonatoRepository:

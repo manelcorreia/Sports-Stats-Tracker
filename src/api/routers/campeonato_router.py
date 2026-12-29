@@ -1,7 +1,7 @@
 from fastapi import APIRouter, status
 
-from api.dependencies import AdminDep, CampeonatoServiceDep
-from schemas.campeonato_schema import CampeonatoResponse, CampeonatoCreate, CampeonatoUpdate
+from src.api.dependencies import AdminDep, CampeonatoServiceDep
+from src.schemas.campeonato_schema import CampeonatoResponse, CampeonatoCreate, CampeonatoUpdate
 
 router = APIRouter(prefix="/campeonatos", tags=["campeonatos"])
 

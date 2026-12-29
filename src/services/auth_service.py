@@ -2,13 +2,13 @@ from datetime import timedelta
 
 from sqlalchemy.orm import Session
 
-from core.config import ACCESS_TOKEN_MINUTES, REFRESH_TOKEN_DAYS
-from core.exceptions import CredenciaisInvalidas, UtilizadorNaoEncontradoError, TokenInvalidoError, \
+from src.core.config import ACCESS_TOKEN_MINUTES, REFRESH_TOKEN_DAYS
+from src.core.exceptions import CredenciaisInvalidas, UtilizadorNaoEncontradoError, TokenInvalidoError, \
     DemasiadasTentativasLogin
-from core.rate_limit import LimitadorTentativas
-from core.security import hash_password, criar_token, ler_token, verify_password
-from repositories.auth_repository import AuthRepository
-from schemas.utilizador_schema import UtilizadorCreate, UtilizadorResponse, UtilizadorUpdate, TokenResponse
+from src.core.rate_limit import LimitadorTentativas
+from src.core.security import hash_password, criar_token, ler_token, verify_password
+from src.repositories.auth_repository import AuthRepository
+from src.schemas.utilizador_schema import UtilizadorCreate, UtilizadorResponse, UtilizadorUpdate, TokenResponse
 
 
 class AuthService:

@@ -1,7 +1,7 @@
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from models.equipa_model import EquipaModel
+from src.models.equipa_model import EquipaModel
 
 
 class EquipaRepository:

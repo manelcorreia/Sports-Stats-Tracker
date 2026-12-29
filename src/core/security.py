@@ -3,8 +3,8 @@ from datetime import timedelta, datetime, timezone
 import jwt
 from pwdlib import PasswordHash
 
-from core.config import SECRET_KEY, ALGORITHM
-from core.exceptions import TokenInvalidoError
+from src.core.config import SECRET_KEY, ALGORITHM
+from src.core.exceptions import TokenInvalidoError
 
 password_hash = PasswordHash.recommended()
 

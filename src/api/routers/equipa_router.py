@@ -1,7 +1,7 @@
 from fastapi import APIRouter, status
 
-from api.dependencies import AdminDep, EquipaServiceDep, AdminOuResponsavelDep, CurrentUser
-from schemas.equipa_schema import EquipaResponse, EquipaCreate, EquipaUpdate
+from src.api.dependencies import AdminDep, EquipaServiceDep, AdminOuResponsavelDep, CurrentUser
+from src.schemas.equipa_schema import EquipaResponse, EquipaCreate, EquipaUpdate
 
 router = APIRouter(prefix="/equipas", tags=["equipas"])
 

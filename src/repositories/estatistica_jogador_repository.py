@@ -1,6 +1,6 @@
 from sqlalchemy.orm import Session
 
-from models.estatistica_jogador_model import EstatisticaJogadorModel
+from src.models.estatistica_jogador_model import EstatisticaJogadorModel
 
 
 class EstatisticaJogadorRepository:

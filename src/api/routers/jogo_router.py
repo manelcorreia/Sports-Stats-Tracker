@@ -1,8 +1,8 @@
 from fastapi import APIRouter, status
 
-from api.dependencies import AdminOuResponsavelDep, JogoServiceDep, EstatisticaJogadorServiceDep
-from schemas.estatistica_schema import EstatisticaResponse, EstatisticaUpdate, EstatisticaCreate
-from schemas.jogo_schema import JogoResponse, JogoCreate, JogoUpdate
+from src.api.dependencies import AdminOuResponsavelDep, JogoServiceDep, EstatisticaJogadorServiceDep
+from src.schemas.estatistica_schema import EstatisticaResponse, EstatisticaUpdate, EstatisticaCreate
+from src.schemas.jogo_schema import JogoResponse, JogoCreate, JogoUpdate
 
 router = APIRouter(prefix="/jogos", tags=["jogos"])
 

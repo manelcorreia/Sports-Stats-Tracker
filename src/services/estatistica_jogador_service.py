@@ -1,12 +1,12 @@
 from sqlalchemy.orm import Session
 
-from core.estatisticas import ajustar_total
-from core.exceptions import JogoNaoExisteError, JogadorNaoExisteError, EstatisticaNaoExisteError, \
+from src.core.estatisticas import ajustar_total
+from src.core.exceptions import JogoNaoExisteError, JogadorNaoExisteError, EstatisticaNaoExisteError, \
     EstatisticaJaExisteError, JogadorNaoPertenceAoJogoError
-from repositories.estatistica_jogador_repository import EstatisticaJogadorRepository
-from repositories.jogador_repository import JogadorRepository
-from repositories.jogo_repository import JogoRepository
-from schemas.estatistica_schema import EstatisticaUpdate, EstatisticaResponse, EstatisticaCreate, CAMPOS_ESTATISTICA
+from src.repositories.estatistica_jogador_repository import EstatisticaJogadorRepository
+from src.repositories.jogador_repository import JogadorRepository
+from src.repositories.jogo_repository import JogoRepository
+from src.schemas.estatistica_schema import EstatisticaUpdate, EstatisticaResponse, EstatisticaCreate, CAMPOS_ESTATISTICA
 
 
 class EstatisticaJogadorService:

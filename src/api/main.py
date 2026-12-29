@@ -2,7 +2,7 @@ import uvicorn
 from fastapi import FastAPI, Request
 from starlette.responses import JSONResponse
 
-from core.exceptions import UtilizadorNaoEncontradoError, NomeCampeonatoJaExisteError, CampeonatoNaoExisteError, \
+from src.core.exceptions import UtilizadorNaoEncontradoError, NomeCampeonatoJaExisteError, CampeonatoNaoExisteError, \
     EquipaNaoExisteError, JogadorNaoExisteError, JogoNaoExisteError, EstatisticaNaoExisteError, \
     EstatisticaJaExisteError, JogadorNaoPertenceAoJogoError, AutenticacaoError, DemasiadasTentativasLogin
 from src.api.routers.auth_router import router as auth_router

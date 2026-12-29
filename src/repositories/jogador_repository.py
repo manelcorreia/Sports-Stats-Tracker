@@ -1,7 +1,7 @@
 from sqlalchemy import select, func
 from sqlalchemy.orm import Session
 
-from models.jogador_model import JogadorDeCampo, GuardaRedes, JogadorModel
+from src.models.jogador_model import JogadorDeCampo, GuardaRedes, JogadorModel
 
 
 class JogadorRepository:

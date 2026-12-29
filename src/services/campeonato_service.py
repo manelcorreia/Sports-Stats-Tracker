@@ -1,8 +1,8 @@
 from sqlalchemy.orm import Session
 
-from core.exceptions import NomeCampeonatoJaExisteError, CampeonatoNaoExisteError
-from repositories.campeonato_repository import CampeonatoRepository
-from schemas.campeonato_schema import CampeonatoCreate, CampeonatoResponse, CampeonatoUpdate
+from src.core.exceptions import NomeCampeonatoJaExisteError, CampeonatoNaoExisteError
+from src.repositories.campeonato_repository import CampeonatoRepository
+from src.schemas.campeonato_schema import CampeonatoCreate, CampeonatoResponse, CampeonatoUpdate
 
 
 class CampeonatoService:

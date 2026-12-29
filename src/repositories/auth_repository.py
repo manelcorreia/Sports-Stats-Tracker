@@ -1,7 +1,7 @@
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from models.utilizador_model import UtilizadorModel
+from src.models.utilizador_model import UtilizadorModel
 
 
 class AuthRepository:

@@ -4,22 +4,22 @@ from fastapi import Depends
 from fastapi.security import OAuth2PasswordBearer
 from sqlalchemy.orm import Session
 
-from core.engine import SessionLocal
-from core.exceptions import PermissaoNegadaError
-from core.rate_limit import LimitadorTentativas
-from repositories.auth_repository import AuthRepository
-from repositories.campeonato_repository import CampeonatoRepository
-from repositories.equipa_repository import EquipaRepository
-from repositories.estatistica_jogador_repository import EstatisticaJogadorRepository
-from repositories.jogador_repository import JogadorRepository
-from repositories.jogo_repository import JogoRepository
-from schemas.utilizador_schema import UtilizadorResponse
-from services.auth_service import AuthService
-from services.campeonato_service import CampeonatoService
-from services.equipa_service import EquipaService
-from services.estatistica_jogador_service import EstatisticaJogadorService
-from services.jogador_service import JogadorService
-from services.jogo_service import JogoService
+from src.core.engine import SessionLocal
+from src.core.exceptions import PermissaoNegadaError
+from src.core.rate_limit import LimitadorTentativas
+from src.repositories.auth_repository import AuthRepository
+from src.repositories.campeonato_repository import CampeonatoRepository
+from src.repositories.equipa_repository import EquipaRepository
+from src.repositories.estatistica_jogador_repository import EstatisticaJogadorRepository
+from src.repositories.jogador_repository import JogadorRepository
+from src.repositories.jogo_repository import JogoRepository
+from src.schemas.utilizador_schema import UtilizadorResponse
+from src.services.auth_service import AuthService
+from src.services.campeonato_service import CampeonatoService
+from src.services.equipa_service import EquipaService
+from src.services.estatistica_jogador_service import EstatisticaJogadorService
+from src.services.jogador_service import JogadorService
+from src.services.jogo_service import JogoService
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/login")
 limitador = LimitadorTentativas(5, 15 * 60)

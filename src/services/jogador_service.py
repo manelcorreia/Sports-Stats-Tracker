@@ -1,8 +1,8 @@
-from core.exceptions import EquipaNaoExisteError, JogadorNaoExisteError
-from models.jogador_model import JogadorModel
-from repositories.equipa_repository import EquipaRepository
-from repositories.jogador_repository import JogadorRepository
-from schemas.jogador_schema import JogadorCreate, JogadorCampoResponse, GuardaRedesResponse, JogadorUpdate, \
+from src.core.exceptions import EquipaNaoExisteError, JogadorNaoExisteError
+from src.models.jogador_model import JogadorModel
+from src.repositories.equipa_repository import EquipaRepository
+from src.repositories.jogador_repository import JogadorRepository
+from src.schemas.jogador_schema import JogadorCreate, JogadorCampoResponse, GuardaRedesResponse, JogadorUpdate, \
     JogadorResponse
 
 

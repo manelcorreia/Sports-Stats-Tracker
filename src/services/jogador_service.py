@@ -2,7 +2,8 @@ from core.exceptions import EquipaNaoExisteError, JogadorNaoExisteError
 from models.jogador_model import JogadorModel
 from repositories.equipa_repository import EquipaRepository
 from repositories.jogador_repository import JogadorRepository
-from schemas.jogador_schema import JogadorCreate, JogadorCampoResponse, GuardaRedesResponse, JogadorUpdate
+from schemas.jogador_schema import JogadorCreate, JogadorCampoResponse, GuardaRedesResponse, JogadorUpdate, \
+    JogadorResponse
 
 
 class JogadorService:
@@ -148,6 +149,38 @@ class JogadorService:
     def lista_x_guarda_redes_com_menos_bolas_paradas_sofridas(self, limite: int = 10) -> list[GuardaRedesResponse]:
         jogadores = self.repo.lista_x_guarda_redes_com_menos_bolas_paradas_sofridas(limite)
         return [GuardaRedesResponse.model_validate(g) for g in jogadores]
+
+    def ver_jogador_com_mais_minutos(self) -> list[JogadorResponse]:
+        jogadores = self.repo.jogador_com_mais_minutos()
+        return [JogadorResponse.model_validate(j) for j in jogadores]
+
+    def ver_jogador_campo_com_mais_minutos(self) -> list[JogadorCampoResponse]:
+        jogadores = self.repo.jogador_de_campo_com_mais_minutos()
+        return [JogadorCampoResponse.model_validate(j) for j in jogadores]
+
+    def ver_jogador_com_menos_azuis(self) -> list[JogadorResponse]:
+        jogadores = self.repo.jogador_com_menos_azuis()
+        return [JogadorResponse.model_validate(j) for j in jogadores]
+
+    def ver_jogador_campo_com_menos_azuis(self) -> list[JogadorCampoResponse]:
+        jogadores = self.repo.jogador_de_campo_com_menos_azuis()
+        return [JogadorCampoResponse.model_validate(j) for j in jogadores]
+
+    def ver_jogador_com_menos_amarelos(self) -> list[JogadorResponse]:
+        jogadores = self.repo.jogador_com_menos_amarelos()
+        return [JogadorResponse.model_validate(j) for j in jogadores]
+
+    def ver_jogador_campo_com_menos_amarelos(self) -> list[JogadorCampoResponse]:
+        jogadores = self.repo.jogador_de_campo_com_menos_amarelos()
+        return [JogadorCampoResponse.model_validate(j) for j in jogadores]
+
+    def ver_jogador_com_mais_5_iniciais(self) -> list[JogadorResponse]:
+        jogadores = self.repo.jogador_com_mais_5_iniciais()
+        return [JogadorResponse.model_validate(j) for j in jogadores]
+
+    def ver_jogador_campo_com_mais_5_iniciais(self) -> list[JogadorCampoResponse]:
+        jogadores = self.repo.jogador_de_campo_com_mais_5_iniciais()
+        return [JogadorCampoResponse.model_validate(j) for j in jogadores]
 
     @staticmethod
     def _para_response(jogador: JogadorModel) -> JogadorCampoResponse | GuardaRedesResponse:

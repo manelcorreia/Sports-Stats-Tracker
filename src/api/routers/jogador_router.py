@@ -1,7 +1,7 @@
 from fastapi import APIRouter, status, Query
 
-from api.dependencies import AdminDep, JogadorServiceDep
-from schemas.jogador_schema import JogadorCampoResponse, GuardaRedesResponse, JogadorCreate, JogadorUpdate, \
+from src.api.dependencies import AdminDep, JogadorServiceDep
+from src.schemas.jogador_schema import JogadorCampoResponse, GuardaRedesResponse, JogadorCreate, JogadorUpdate, \
     JogadorResponse
 
 router = APIRouter(prefix="/jogadores", tags=["jogadores"])

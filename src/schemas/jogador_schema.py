@@ -60,3 +60,12 @@ class GuardaRedesResponse(JogadorSchema):
     golos_sofridos: int
     bolas_paradas_defendidas: int
     bolas_paradas_sofridas: int
+
+class JogadorResponse(JogadorSchema):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    azuis: int
+    amarelos: int
+    cinco_inicial: int
+    minutos: int

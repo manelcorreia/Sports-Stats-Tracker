@@ -154,11 +154,19 @@ class JogadorRepository:
         comando = select(JogadorModel).where(JogadorModel.minutos == maximo).order_by(JogadorModel.nome.asc())
         return list(self.session.scalars(comando).all())
 
+    def x_jogadores_com_mais_minutos(self, limite: int = 10) -> list[JogadorModel]:
+        comando = select(JogadorModel).order_by(JogadorModel.minutos.desc()).limit(limite)
+        return list(self.session.scalars(comando).all())
+
     def jogador_de_campo_com_mais_minutos(self) -> list[JogadorDeCampo]:
         maximo = self.session.scalar(select(func.max(JogadorDeCampo.minutos)))
         if maximo is None:
             return []
         comando = select(JogadorDeCampo).where(JogadorDeCampo.minutos == maximo).order_by(JogadorDeCampo.nome.asc())
+        return list(self.session.scalars(comando).all())
+
+    def x_jogadores_de_campo_com_mais_minutos(self, limite: int = 10) -> list[JogadorDeCampo]:
+        comando = select(JogadorDeCampo).order_by(JogadorDeCampo.minutos.desc()).limit(limite)
         return list(self.session.scalars(comando).all())
 
     def jogador_com_menos_azuis(self) -> list[JogadorModel]:
@@ -168,11 +176,19 @@ class JogadorRepository:
         comando = select(JogadorModel).where(JogadorModel.azuis == minimo).order_by(JogadorModel.nome.asc())
         return list(self.session.scalars(comando).all())
 
+    def x_jogadores_com_menos_azuis(self, limite: int = 10) -> list[JogadorModel]:
+        comando = select(JogadorModel).order_by(JogadorModel.azuis.asc()).limit(limite)
+        return list(self.session.scalars(comando).all())
+
     def jogador_de_campo_com_menos_azuis(self) -> list[JogadorDeCampo]:
         minimo = self.session.scalar(select(func.min(JogadorDeCampo.azuis)))
         if minimo is None:
             return []
         comando = select(JogadorDeCampo).where(JogadorDeCampo.azuis == minimo).order_by(JogadorDeCampo.nome.asc())
+        return list(self.session.scalars(comando).all())
+
+    def x_jogadores_de_campo_com_menos_azuis(self, limite: int = 10) -> list[JogadorDeCampo]:
+        comando = select(JogadorDeCampo).order_by(JogadorDeCampo.azuis.asc()).limit(limite)
         return list(self.session.scalars(comando).all())
 
     def jogador_com_menos_amarelos(self) -> list[JogadorModel]:
@@ -182,11 +198,19 @@ class JogadorRepository:
         comando = select(JogadorModel).where(JogadorModel.amarelos == minimo).order_by(JogadorModel.nome.asc())
         return list(self.session.scalars(comando).all())
 
+    def x_jogadores_com_menos_amarelos(self, limite: int = 10) -> list[JogadorModel]:
+        comando = select(JogadorModel).order_by(JogadorModel.amarelos.asc()).limit(limite)
+        return list(self.session.scalars(comando).all())
+
     def jogador_de_campo_com_menos_amarelos(self) -> list[JogadorDeCampo]:
         minimo = self.session.scalar(select(func.min(JogadorDeCampo.amarelos)))
         if minimo is None:
             return []
         comando = select(JogadorDeCampo).where(JogadorDeCampo.amarelos == minimo).order_by(JogadorDeCampo.nome.asc())
+        return list(self.session.scalars(comando).all())
+
+    def x_jogadores_de_campo_com_menos_amarelos(self, limite: int = 10) -> list[JogadorDeCampo]:
+        comando = select(JogadorDeCampo).order_by(JogadorDeCampo.amarelos.asc()).limit(limite)
         return list(self.session.scalars(comando).all())
 
     def jogador_com_mais_5_iniciais(self) -> list[JogadorModel]:
@@ -196,9 +220,17 @@ class JogadorRepository:
         comando = select(JogadorModel).where(JogadorModel.cinco_inicial == maximo).order_by(JogadorModel.nome.asc())
         return list(self.session.scalars(comando).all())
 
+    def x_jogadores_com_mais_5_iniciais(self, limite: int = 10) -> list[JogadorModel]:
+        comando = select(JogadorModel).order_by(JogadorModel.cinco_inicial.desc()).limit(limite)
+        return list(self.session.scalars(comando).all())
+
     def jogador_de_campo_com_mais_5_iniciais(self) -> list[JogadorDeCampo]:
         maximo = self.session.scalar(select(func.max(JogadorDeCampo.cinco_inicial)))
         if maximo is None:
             return []
         comando = select(JogadorDeCampo).where(JogadorDeCampo.cinco_inicial == maximo).order_by(JogadorDeCampo.nome.asc())
+        return list(self.session.scalars(comando).all())
+
+    def x_jogadores_de_campo_com_mais_5_iniciais(self, limite: int = 10) -> list[JogadorDeCampo]:
+        comando = select(JogadorDeCampo).order_by(JogadorDeCampo.cinco_inicial.desc()).limit(limite)
         return list(self.session.scalars(comando).all())
